@@ -1,0 +1,89 @@
+<svg width="1200" height="700" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .title { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 42px; font-weight: bold; fill: #333333; }
+        .header-desc { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 20px; fill: #666666; }
+        .section-title { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #333333; }
+        .section-desc { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 16px; fill: #666666; }
+        .box-text { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; fill: #333333; text-anchor: middle; }
+        .box-label { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; fill: #666666; text-anchor: middle; }
+        .code-font { font-family: 'Consolas', 'Monaco', monospace; }
+    </style>
+    
+    <rect width="100%" height="100%" fill="#F2F2F2"/>
+    
+    <rect x="50" y="50" width="1100" height="600" rx="20" fill="white" filter="drop-shadow(0 5px 10px rgba(0,0,0,0.1))"/>
+    
+    <text x="100" y="130" class="title">データ取得・正規化：その流れ</text>
+    <text x="100" y="160" class="header-desc">utils.py における SerpApi 連携とデータ処理ロジック</text>
+    
+    <g transform="translate(100, 220)">
+        <g transform="translate(0, 0)">
+            <circle cx="25" cy="25" r="25" fill="#F5F5F7"/>
+            <path d="M15 25 L22 32 L35 18" stroke="#333" stroke-width="3" fill="none"/>
+            <text x="65" y="20" class="section-title">APIリクエスト</text>
+            <text x="65" y="45" class="section-desc">fetch_jobs() でSerpApiへ検索クエリ送信。</text>
+        </g>
+        
+        <g transform="translate(0, 100)">
+            <circle cx="25" cy="25" r="25" fill="#F5F5F7"/>
+            <path d="M25 15 L25 35 M15 25 L35 25" stroke="#333" stroke-width="3" fill="none"/>
+            <text x="65" y="20" class="section-title">リンク抽出 (Priority)</text>
+            <text x="65" y="45" class="section-desc">extract_link() が複数のフィールドを検査し、</text>
+            <text x="65" y="65" class="section-desc">最適な応募URLを一つだけ特定する。</text>
+        </g>
+        
+        <g transform="translate(0, 210)">
+            <circle cx="25" cy="25" r="25" fill="#F5F5F7"/>
+            <rect x="15" y="22" width="20" height="6" fill="#333"/>
+            <text x="65" y="20" class="section-title">正規化・重複除去</text>
+            <text x="65" y="45" class="section-desc">normalize_jobs() で (タイトル, URL) を</text>
+            <text x="65" y="65" class="section-desc">キーにして重複データを排除。</text>
+        </g>
+    </g>
+    
+    <g transform="translate(600, 100)">
+        <rect x="0" y="0" width="450" height="500" rx="10" fill="none" stroke="#E0E0E0" stroke-width="2"/>
+        <text x="225" y="30" class="section-desc" text-anchor="middle" font-weight="bold">Processing Logic (utils.py)</text>
+        
+        <rect x="150" y="50" width="150" height="40" rx="20" fill="#F5F5F7" stroke="#333333" stroke-width="1.5"/>
+        <text x="225" y="75" class="box-text code-font">fetch_jobs(key)</text>
+        
+        <line x1="225" y1="90" x2="225" y2="120" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+        
+        <rect x="125" y="120" width="200" height="50" rx="5" fill="white" stroke="#333333" stroke-width="1.5"/>
+        <text x="225" y="140" class="box-text">SerpApi Request</text>
+        <text x="225" y="160" class="box-label">"engine": "google_jobs"</text>
+        
+        <line x1="225" y1="170" x2="225" y2="200" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+        
+        <rect x="50" y="200" width="350" height="230" rx="5" fill="none" stroke="#999" stroke-dasharray="5,5"/>
+        <text x="60" y="220" font-size="12" fill="#999">Loop: normalize_jobs()</text>
+        
+        <rect x="125" y="230" width="200" height="40" rx="5" fill="white" stroke="#333333" stroke-width="1.5"/>
+        <text x="225" y="255" class="box-text code-font">extract_link(job)</text>
+        
+        <line x1="225" y1="270" x2="225" y2="300" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+        
+        <polygon points="225,300 325,330 225,360 125,330" fill="white" stroke="#333333" stroke-width="1.5"/>
+        <text x="225" y="335" class="box-text">Unique Key?</text>
+        
+        <line x1="225" y1="360" x2="225" y2="390" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <text x="235" y="380" font-size="10" fill="#333">New</text>
+        
+        <rect x="125" y="390" width="200" height="30" rx="5" fill="#F5F5F7" stroke="none"/>
+        <text x="225" y="410" class="box-text">Add to Clean List</text>
+        
+        <line x1="225" y1="430" x2="225" y2="460" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+        
+        <rect x="150" y="460" width="150" height="30" rx="15" fill="white" stroke="#333333" stroke-width="1.5"/>
+        <text x="225" y="480" class="box-text code-font">return jobs</text>
+
+    </g>
+    
+    <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L0,6 L9,3 z" fill="#333333" />
+        </marker>
+    </defs>
+    
+    </svg>
